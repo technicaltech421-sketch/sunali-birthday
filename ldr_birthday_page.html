@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #fccb90);
+      background-size: 400% 400%;
+      animation: bgAnimate 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes bgAnimate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating hearts */
+    .heart-float {
+      position: absolute;
+      color: rgba(255, 0, 90, 0.6);
+      font-size: 2rem;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      animation: popIn 0.9s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: #e6397f;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      margin: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: fadeUp 0.7s ease;
+    }
+
+    .btn:hover { background: #c6286a; transform: scale(1.05); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <div class="card" id="card">
+    <h2 class="kitty">Kaisi hai pagli? 🐱</h2>
+    <button class="btn" onclick="reply('good')">Thik hu</button>
+    <button class="btn" onclick="reply('bad')">Acha nhi lag rha hai</button>
+  </div>
+
+<script>
+// Floating hearts generator
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "heart-float";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 600);
+
+// Smooth animated card update
+function animateCard(html) {
+  const card = document.getElementById("card");
+  card.style.animation = "popOut 0.4s forwards";
+  setTimeout(() => {
+    card.innerHTML = html;
+    card.style.animation = "popIn 0.6s forwards";
+  }, 300);
+}
+
+// Add pop-out animation keyframes dynamically
+const style = document.createElement('style');
+style.innerHTML = `@keyframes popOut {0%{transform:scale(1);opacity:1;}100%{transform:scale(0.6);opacity:0;}}`;
+document.head.appendChild(style);
+
+function reply(type) {
+  let msg = type === 'good'
+    ? "Achha hai… warna abhi aa jaata uthake gale lagane 😤💞"
+    : "Aww meri baby… kya hua? Aa idhar, ek tight hug 🤗❤️";
+
+  animateCard(`
+    <h3>${msg}</h3>
+    <p>Tujhe pata hai aaj kya hai?</p>
+    <button class='btn' onclick="birthday('yes')">Yess</button>
+    <button class='btn' onclick="birthday('no')">Nooo</button>
+  `);
+}
+
+function birthday(ans) {
+  animateCard(`
+    <h2>Mrs Sunali Sharma Happyyyy Birthdayyyyyyyy meri cutieee princessss 🎉💗</h2>
+    <button class='btn' onclick="thankyou()">Thank Youuuu</button>
+  `);
+}
+
+function thankyou() {
+  animateCard(`
+    <h2>Happy Birthday My Love ❤️🎉</h2>
+    <p>
+      Happy Birthday, my love ❤️
+Aaj ka din mere liye utna hi special hai jitna tum ho… chahe hum kitni bhi door ho, par tum mere dil ke sabse kareeb ho.
+
+Distance kabhi easy nahi hota, but tumhari voice, tumhari smile, tumhara “I love you” – sab kuch life ko itna beautiful bana deta hai.
+Tumhari wajah se har din me kuch na kuch umeed hoti hai.
+
+Aaj tumhara birthday hai…
+Aur main bas ye kehna chahta hu ki
+thank you for loving me the way you do,
+thank you for staying even when times are hard,
+and thank you for being the best part of my life.
+
+Kaash aaj mai tumhare paas hota…
+tumhare liye cake cut karwata,
+tumhe hug karta,
+aur tumhare kaan me dheere se kehta—
+“I’m so lucky to have you.”
+
+Bas ek promise:
+Chahe kitni bhi dooriyan ho, chahe kitna bhi waqt lage,
+one day I’ll hold your hand for real… and never let go. 💞
+
+Enjoy your day, baby.
+Tumhari har khushi, har wish puri ho.
+Aur yaad rakhna—
+I love you more than distance, more than time, more than anything. ❤️🎂✨ Distance means so little when someone means so muchhh 💞<br><br>
+      I love you my Prettiest GF, bestie, partner, my world, my everything ❤️<br>
+      I love you so muchhh 💗
+    </p>
+  `);
+}
+</script>
+
+</body>
+</html>
